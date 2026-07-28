@@ -26,6 +26,9 @@ tags:
 [![Gradio](https://img.shields.io/badge/gradio-5%20%7C%206-orange.svg)](requirements.txt)
 [![Tests](https://img.shields.io/badge/tests-34-brightgreen.svg)](tests/test_space.py)
 
+> **▶ [Try it in your browser](https://huggingface.co/spaces/nickh007/hw-verify)** — paste Verilog, get a formal constant-time verdict with the leaking signals named. No install, nothing uploaded.
+
+
 ## Why this exists
 
 The three tools behind this Space are `pip install`-able, but nobody installs a formal
@@ -131,17 +134,18 @@ claim as "a visitor sees a working page".
 <!-- portfolio:start -->
 ## Part of the hw-verify toolkit
 
-Six open tools and a dataset for proving security properties of hardware and bounds checks. They share one boundary: **everything open analyses a design you disclose in full.**
+Five open tools, a dataset, and a browser demo for proving security properties of hardware and bounds checks. They share one boundary: **everything open analyses a design you disclose in full.**
 
 | Project | What it does |
 |---|---|
+| **▶ [Live demo](https://huggingface.co/spaces/nickh007/hw-verify)** | Try the constant-time checker in your browser — runs the real analyzer via Pyodide |
 | [`ctbench`](https://github.com/nickharris808/ctbench) | Matched-pair constant-time RTL benchmark + leaderboard |
 | [`patchproof`](https://github.com/nickharris808/patchproof) | Prove a bounds-check fix eliminates *every* violating input |
 | [`ct-mask`](https://github.com/nickharris808/ct-mask) | First-order masking verification by two certificates |
-| [`hw-verify-mcp`](https://github.com/nickharris808/hw-verify-mcp) | MCP server — all three checkers, for AI agents |
+| [`hw-verify-mcp`](https://github.com/nickharris808/hw-verify-mcp) | MCP server — all three checkers, callable by AI agents |
 | [`ct-audit-action`](https://github.com/nickharris808/ct-audit-action) | GitHub Action — fail a PR on a leaky completion signal |
-| **`hw-verify demo`** (you are here) | Browser demo of all three checkers |
 | [`hw-verify` dataset](https://huggingface.co/datasets/nickh007/hw-verify) | 49 records, 3 splits, byte-reproducible from these tools |
+| [`hw-verify-static`](https://github.com/nickharris808/hw-verify-static) · [`hw-verify-space`](https://github.com/nickharris808/hw-verify-space) | Source for the live demo (Pyodide) and a fuller Gradio build |
 
 **The commercial boundary.** Proving a property to a third party who never receives the design — a verdict bound to a commitment of a design that stays hidden — is a different problem and a commercial one. It is not in any of these packages.
 <!-- portfolio:end -->
