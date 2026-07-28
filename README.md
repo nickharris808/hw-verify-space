@@ -24,7 +24,7 @@ tags:
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Gradio](https://img.shields.io/badge/gradio-5%20%7C%206-orange.svg)](requirements.txt)
-[![Tests](https://img.shields.io/badge/tests-34-brightgreen.svg)](tests/test_space.py)
+[![Tests](https://img.shields.io/badge/tests-35-brightgreen.svg)](tests/test_space.py)
 
 > **▶ [Try it in your browser](https://huggingface.co/spaces/nickh007/hw-verify)** — paste Verilog, get a formal constant-time verdict with the leaking signals named. No install, nothing uploaded.
 
@@ -126,7 +126,7 @@ pip install -r requirements-dev.txt
 pytest tests -q && ruff check .
 ```
 
-34 tests. Handlers are plain functions in `verify.py`, so the demo logic is tested without a
+35 tests. Handlers are plain functions in `verify.py`, so the demo logic is tested without a
 browser; `app.py` is layout only. One test launches the app for real and fetches
 `http://127.0.0.1:7862/config`, because "the Blocks object constructed" is not the same
 claim as "a visitor sees a working page".

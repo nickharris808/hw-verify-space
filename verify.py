@@ -14,7 +14,8 @@ import json
 from typing import Any
 
 from ctbench.cli import FIXTURES, run_reference
-from ctbench.cone import analyse as ct_analyse
+from ctbench.cone import UNKNOWN as CT_UNKNOWN
+from ctbench.cone import check as ct_check
 from ctbench.score import format_report, load_manifest
 from ctbench.score import score as ct_score
 from ctmask.analysis import analyse as mask_analyse
@@ -113,11 +114,27 @@ def check_constant_time(verilog: str, observation: str, secrets: str) -> tuple[s
             "{}",
         )
     try:
-        v = ct_analyse(verilog, observation or "done", names)
+        v = ct_check(verilog, observation or "done", names)
     except ValueError as exc:
         return f"### Could not analyse\n\n`{exc}`", "{}"
 
     d = v.to_dict()
+    if v.status == CT_UNKNOWN:
+        # Visually distinct from the green verdict on purpose. A visitor who pastes a
+        # hierarchical design must not read "we could not analyse this" as a pass.
+        unknown_md = (
+            f"## ⚠️ UNKNOWN — no verdict\n\n"
+            f"**This design has *not* been shown to be constant-time.** The checker "
+            f"could not read it, so it declined to answer rather than guess.\n\n"
+            f"> {v.reason}\n\n"
+            f"*The analysis reads a single flat module of `assign` statements and "
+            f"`always` blocks. Constructs outside that subset — submodule "
+            f"instantiations, `for` loops, `generate`, `function`, macros — hide "
+            f"dependency edges, and a hidden edge would make a leaky design look "
+            f"safe. Flatten the module, or paste the submodule that drives the "
+            f"completion signal.*"
+        )
+        return unknown_md, _json(d)
     if v.constant_time:
         summary = (
             f"## ✅ CONSTANT_TIME\n\n"

@@ -62,9 +62,31 @@ def test_unparseable_source_is_reported_not_raised():
 
 
 def test_unknown_observation_is_reported():
+    """A signal that is not in the module must never render as a pass."""
     md, _ = verify.check_constant_time(
         "module m(a); input a; endmodule", "nope", "a")
-    assert "Could not analyse" in md
+    assert "UNKNOWN" in md or "Could not analyse" in md
+    assert "CONSTANT_TIME" not in md
+
+
+def test_pasting_a_hierarchical_design_shows_unknown_not_a_green_verdict():
+    """The visitor-facing form of the unsoundness bug.
+
+    A design whose completion signal is driven by a submodule instance used to
+    render the green CONSTANT_TIME panel, because the instantiation was invisible
+    to the parser and an empty cone contains no secrets.
+    """
+    md, detail = verify.check_constant_time(
+        "module top(clk, key, done);\n"
+        "  input clk; input [7:0] key; output done;\n"
+        "  child u_child (.clk(clk), .key(key), .done(done));\n"
+        "endmodule\n",
+        "done", "key",
+    )
+    assert "UNKNOWN" in md
+    assert "not* been shown to be constant-time" in md or "not been shown" in md
+    assert "✅" not in md
+    assert json.loads(detail)["verdict"] == "UNKNOWN"
 
 
 # ---------------------------------------------------------------------------
