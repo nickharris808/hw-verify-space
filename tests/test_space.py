@@ -57,8 +57,16 @@ def test_empty_input_prompts_rather_than_erroring():
 
 def test_unparseable_source_is_reported_not_raised():
     md, js = verify.check_constant_time("not verilog", "done", "x")
-    assert "Could not analyse" in md
-    assert js == "{}"
+    # A refusal now renders as the UNKNOWN panel rather than a bare error line;
+    # what matters is that neither reads as a pass.
+    assert "UNKNOWN" in md or "Could not analyse" in md
+    assert "CONSTANT_TIME" not in md
+    # The JSON pane now carries the verdict and its reason rather than an empty
+    # object: a visitor who copies it gets something that explains the refusal.
+    import json as _json
+    d = _json.loads(js)
+    assert d["verdict"] == "UNKNOWN"
+    assert d["reason"]
 
 
 def test_unknown_observation_is_reported():
