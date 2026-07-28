@@ -42,9 +42,9 @@ customer to believe a result **without receiving your netlist**, that requires t
 be bound to a commitment of a design that is never disclosed. That capability is commercial
 and is not part of these packages.
 
-Everything open here — [`ctbench`](https://pypi.org/project/ctbench),
-[`ct-mask`](https://pypi.org/project/ct-mask), [`patchproof`](https://pypi.org/project/patchproof),
-and the [`hw-verify-mcp`](https://pypi.org/project/hw-verify-mcp) server for AI agents —
+Everything open here — [`ctbench`](https://github.com/nickharris808/ctbench),
+[`ct-mask`](https://github.com/nickharris808/ct-mask), [`patchproof`](https://github.com/nickharris808/patchproof),
+and the [`hw-verify-mcp`](https://github.com/nickharris808/hw-verify-mcp) server for AI agents —
 runs on designs you already control.
 """
 
