@@ -1,0 +1,7 @@
+# Test dependencies. The Space itself installs from requirements.txt.
+gradio>=5.0,<7
+ctbench>=1.0.0
+ct-mask>=0.1.0
+patchproof>=0.1.0
+pytest>=7.4
+ruff>=0.14,<0.15

@@ -1,0 +1,5 @@
+# Hugging Face Spaces installs from this file.
+gradio>=5.0,<7
+ctbench>=1.0.0
+ct-mask>=0.1.0
+patchproof>=0.1.0
