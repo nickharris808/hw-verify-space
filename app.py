@@ -18,7 +18,7 @@ import verify
 INTRO = """
 # hw-verify
 
-**Paste Verilog, get a formal verdict with the leaking signals named — not a guess.**
+**Paste Verilog, get a constant-time check of its signal dependencies, with the leaking signals named. It is a syntactic check, not a formal proof.**
 
 Three checkers, all running in your browser session on designs *you* supply:
 

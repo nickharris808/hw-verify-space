@@ -8,7 +8,7 @@ sdk_version: 6.20.0
 app_file: app.py
 pinned: false
 license: apache-2.0
-short_description: Paste Verilog, get a formal constant-time verdict with the leaking signals named
+short_description: Constant-time dependency check for Verilog
 tags:
   - hardware
   - verilog
@@ -20,13 +20,13 @@ tags:
 
 # hw-verify — try the checkers in your browser
 
-**Paste Verilog, get a formal verdict with the leaking signals named — not a guess.**
+**Paste Verilog, get a constant-time check of its signal dependencies, with the leaking signals named. It is a syntactic check, not a formal proof.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Gradio](https://img.shields.io/badge/gradio-5%20%7C%206-orange.svg)](requirements.txt)
 [![Tests](https://img.shields.io/badge/tests-35-brightgreen.svg)](tests/test_space.py)
 
-> **▶ [Try it in your browser](https://huggingface.co/spaces/nickh007/hw-verify)** — paste Verilog, get a formal constant-time verdict with the leaking signals named. No install, nothing uploaded.
+> **▶ [Try it in your browser](https://huggingface.co/spaces/nickh007/hw-verify)** — paste Verilog, get a constant-time check of its signal dependencies, with the leaking signals named. It is a syntactic check, not a formal proof. No install, nothing uploaded.
 
 
 ## Why this exists
